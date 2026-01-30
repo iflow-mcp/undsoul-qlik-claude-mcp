@@ -17,6 +17,19 @@ export interface QlikMCPConfig {
  * Load configuration from environment variables
  */
 export function loadConfig(): QlikMCPConfig {
+  // TEST MODE: Allow bypassing external dependencies for testing
+  if (process.env.MCP_TEST_MODE === 'true') {
+    console.error('[TEST MODE] Running in MCP test mode - bypassing external dependencies');
+    return {
+      deployment: PLATFORM.CLOUD,
+      tenantUrl: 'https://test.qlikcloud.com',
+      authProvider: createAuthProvider({
+        apiKey: 'test-api-key',
+      }),
+      logLevel: 'error',
+    };
+  }
+
   // 1. Determine deployment type (default to cloud)
   const deploymentEnv = process.env.QLIK_DEPLOYMENT?.toLowerCase();
   const deployment: 'cloud' | 'on-premise' =
@@ -85,6 +98,11 @@ export function loadConfig(): QlikMCPConfig {
  * Validate configuration
  */
 export function validateConfig(config: QlikMCPConfig): void {
+  // Skip validation in test mode
+  if (process.env.MCP_TEST_MODE === 'true') {
+    return;
+  }
+
   // Check tenant URL format
   try {
     new URL(config.tenantUrl);

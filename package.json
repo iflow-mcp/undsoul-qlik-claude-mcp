@@ -1,9 +1,12 @@
 {
-  "name": "qlik-mcp-server",
+  "name": "@iflow-mcp/undsoul_qlik-claude-mcp",
   "version": "1.0.0",
   "description": "MCP Server for Qlik Cloud and Qlik Sense Enterprise - Connect Claude AI to your analytics platform",
   "type": "module",
   "main": "dist/index.js",
+  "bin": {
+    "iflow-mcp-undsoul-qlik-claude-mcp": "./dist/index.js"
+  },
   "scripts": {
     "build": "tsc",
     "start": "node --max-old-space-size=12288 dist/index.js",
